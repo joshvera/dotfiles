@@ -23,7 +23,7 @@ Codex-specific mechanics. The shared rules (independent review triggers, verific
 
 The parent owns scope, coordination, integration and acceptance. Decide whether to implement locally or delegate based on the task's scope, isolation needs, available models, and the user's direction. Delegation is optional; do not require a specific agent, model, or external worker for implementation.
 
-Planning, advisory assessment and standalone review are separate-task roles: create a separate Codex task for them. `superpowers:subagent-driven-development` implementers use the separate Codex task adapter above; reviewers dispatched by that workflow follow its agent procedure. Bounded factual exploration may still use a sub-agent when it improves throughput.
+Planning, advisory assessment and standalone review are separate-task roles: create a separate Codex task for them. `superpowers:subagent-driven-development` roles follow its task and review procedures. Bounded factual exploration may still use a sub-agent when it improves throughput.
 
 Use the personal role skills inside standalone role tasks: planner for substantial sequencing or decomposition, advisor for a named diagnostic or architectural uncertainty, and reviewer for independent acceptance assessment. Use the execution skill's own prompts and review gates for roles it dispatches; do not layer a personal role skill onto them unless the workflow explicitly calls for it. Give each task an objective, constraints, source references, repository/worktree, owned files and expected evidence. Use a neutral brief for advice and review. Avoid overlapping edits.
 
@@ -35,17 +35,4 @@ Every separate Codex task prompt must include a return protocol. Identify the di
 
 For separate Codex tasks, do not call `wait_threads` to await completion, keep the parent active, register interest or receive results. End the parent turn after dispatch. The child's required `send_message_to_thread` callback is the sole completion-notification path; after receiving it, the parent may use `read_thread` to inspect the complete result. Do not poll with repeated task listings, reads or status checks. For in-session agents, follow the execution skill's waiting and reconciliation procedure instead.
 
-| Role | Default model / effort |
-| --- | --- |
-| Parent / daily implementation | `gpt-5.6-sol` / `high` |
-| Planner | `gpt-6-astra` / `high` |
-| Advisor | `gpt-6-astra` / `medium` |
-| Explorer | `gpt-5.6-luna` / `low` |
-| Milestone reviewer | `gpt-5.6-sol` / `high` |
-| Final PR reviewer, when warranted | `gpt-6-astra` / `medium` |
-
-Use Astra High for ordinary planning. Escalate planning to Astra Xhigh only when the task requires choosing between credible competing architectures, or when a wrong plan could corrupt accounting, migration state, concurrency guarantees, recovery behavior or an equivalently costly invariant. Large scope or a long task list alone does not justify Xhigh.
-
-Escalate advice and reviews to Astra High for conflicting evidence, subtle accounting/concurrency/recovery invariants, difficult cross-system interactions or costly architectural decisions. Milestone reviews may use Astra Medium for a focused consequential question; address these risks when they arise, not only at final review.
-
-Explicit user model choices override defaults. The parent default is a routing preference, not permission to switch an active task's model silently.
+Choose supported models and reasoning effort using judgment based on the task's complexity, risk and available capabilities. There are no fixed model assignments or model-specific escalation rules. Explicit user choices take precedence.

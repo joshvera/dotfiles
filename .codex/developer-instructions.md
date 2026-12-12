@@ -12,11 +12,9 @@ Injected into `~/.codex/config.toml` as `developer_instructions` by `scripts/syn
 
 The parent owns scope, coordination, integration and acceptance. For an accepted implementation plan, use `superpowers:subagent-driven-development` when its trigger conditions are met and agents are available; otherwise use `superpowers:executing-plans` when its trigger conditions are met. These execution skills own their task, fix, review and acceptance loops.
 
-In the Codex app, adapt `superpowers:subagent-driven-development` implementer dispatches to separate Codex tasks: every implementation task must be dispatched to a separate Codex task using `gpt-5.6-terra` at high reasoning. The parent must not implement that task locally or substitute another model unless the user explicitly directs it. If task creation or the requested model is unavailable, report the failure instead of silently falling back. Use the remaining `superpowers:subagent-driven-development` task, review, fix-loop and acceptance procedures as the orchestration contract.
+Choose whether to implement locally or delegate based on the task's scope, risk, isolation needs and available capabilities. Choose supported models and reasoning effort using judgment; there are no fixed model assignments or model-specific escalation rules. Explicit user choices take precedence.
 
-Implement locally when the applicable execution skill assigns the work to the parent, for small direct changes outside a delegated plan, or when a concrete task-specific ownership, integration or operational constraint makes delegation unsuitable. Generic plan boilerplate that defaults implementation to the parent or requires delegation to be assigned in advance does not override the execution skill. An explicit task-specific ownership constraint should state why local ownership is required.
-
-Planning, advisory assessment and standalone review are separate-task roles: create a separate Codex task for them. `superpowers:subagent-driven-development` implementers use the separate Codex task adapter above; reviewers dispatched by that workflow follow its agent procedure. Bounded factual exploration may still use a sub-agent when it improves throughput.
+Planning, advisory assessment and standalone review are separate-task roles: create a separate Codex task for them. `superpowers:subagent-driven-development` roles follow its task and review procedures. Bounded factual exploration may still use a sub-agent when it improves throughput.
 
 Use the personal role skills inside standalone role tasks: planner for substantial sequencing or decomposition, advisor for a named diagnostic or architectural uncertainty, and reviewer for independent acceptance assessment. Use the execution skill's own prompts and review gates for roles it dispatches; do not layer a personal role skill onto them unless the workflow explicitly calls for it. Give each task an objective, constraints, source references, repository/worktree, owned files and expected evidence. Use a neutral brief for advice and review. Avoid overlapping edits.
 
@@ -32,16 +30,6 @@ Require independent review for substantive implementation milestones, regardless
 
 After review, the parent verifies corrections and closes resolved findings. Return to the reviewer only for consequential contract changes, disputed or unresolved findings, or insufficient evidence. Operational checkpoints and new evidence from reviewed procedures require applicable parent checks, not renewed review or acceptance of unchanged source. Establish the need for review before selecting a reviewer.
 
-| Role | Default model / effort |
-| --- | --- |
-| Parent / daily implementation | `gpt-5.6-sol` / `high` |
-| Planner | `gpt-6-astra` / `xhigh` |
-| Advisor | `gpt-6-astra` / `medium` |
-| Explorer | `gpt-5.6-luna` / `low` |
-| Delegated coder | `gpt-5.6-terra` / `high` |
-| Milestone reviewer | `gpt-5.6-sol` / `high` |
-| Final PR reviewer, when warranted | `gpt-6-astra` / `medium` |
-
-Escalate advice and reviews to Astra High for conflicting evidence, subtle accounting/concurrency/recovery invariants, difficult cross-system interactions or costly architectural decisions. Milestone reviews may use Astra Medium for a focused consequential question; address these risks when they arise, not only at final review. Do not escalate or substitute the Terra High implementation model without explicit user direction.
-
-Explicit user model choices override defaults. The parent default is a routing preference, not permission to switch an active task's model silently.
+<codex_only>
+Codex: before delegating, dispatching a separate task, or starting a contract-handoff, load the personal `codex-delegation` skill. Other agents ignore this section.
+</codex_only>
